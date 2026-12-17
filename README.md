@@ -33,6 +33,34 @@
 
 ---
 
+<!-- ARCH-OVERVIEW:START -->
+## ⚡ At a Glance
+
+Runs locally or with Docker Compose. The architecture diagram and tech stack are in [🏗️ Architecture](#️-architecture) and [🛠️ Tech Stack](#️-tech-stack) below.
+
+### Basic workflow
+
+1. The user signs in with GitHub (NextAuth) and opens the dashboard, stock explorer or a stock page.
+2. Market and price data come from **Yahoo Finance** and the **NSE India API**, either through Next.js API routes or the Python **data-service** (FastAPI + yfinance, with caching).
+3. **Technical indicators** (RSI, MACD, Bollinger Bands, SMA/EMA, ADX) are calculated and drawn on TradingView Lightweight Charts.
+4. For AI analysis, the price data and indicators are sent to **Gemini 2.0 Flash**, with **Groq Llama 3.3 70B** as a fallback. The answer is a structured report: recommendation, confidence score, action plan and risks, with a SEBI disclaimer.
+5. Watchlists and portfolios are saved in SQLite through Prisma. Learning modules teach market basics.
+
+### Algorithms & models
+
+| Algorithm / model | Purpose |
+|---|---|
+| **RSI** (Relative Strength Index) | Overbought / oversold momentum |
+| **MACD** | Trend and momentum crossovers |
+| **Bollinger Bands** | Volatility bands around a moving average |
+| **SMA / EMA** | Simple and exponential moving averages |
+| **ADX** | Trend strength |
+| **Gemini 2.0 Flash** (primary), **Llama 3.3 70B** on Groq (fallback) | Plain-language stock analysis with a confidence score |
+| **LLM provider fallback** | Switches to Groq when Gemini fails |
+
+No model is trained in this project.
+<!-- ARCH-OVERVIEW:END -->
+
 ## 🌟 What is StockSense AI?
 
 **StockSense AI** is a full-stack, beginner-friendly platform built for Indian retail investors. It combines **live market data** (NSE, BSE via Yahoo Finance), **professional-grade technical analysis**, and **conversational AI** (Google Gemini + Groq) — all wrapped in a sleek dark-mode dashboard.
